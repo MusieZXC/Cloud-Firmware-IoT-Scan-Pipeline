@@ -1,0 +1,27 @@
+Global:
+  DigestAlgorithm: SHA256
+
+FileChecks:
+  - Name: CheckDefaultRootPassword
+    Path: /etc/shadow
+    Constraint:
+      NotContains: "root:$"
+    Description: "Root user shadow password hash detected in /etc/shadow"
+
+  - Name: CheckExposedSSHPrivateKeys
+    Path: /etc/ssh/
+    Constraint:
+      FilePattern: "*id_rsa*"
+    Description: "Hardcoded SSH private keys discovered in embedded filesystem"
+
+  - Name: CheckInsecureTelnetEnabled
+    Path: /etc/init.d/
+    Constraint:
+      FilePattern: "*telnet*"
+    Description: "Legacy unencrypted Telnet service startup script present"
+
+  - Name: CheckSUIDExecutables
+    Path: /bin/
+    Constraint:
+      SetUid: true
+    Description: "SUID permission enabled on binary executable"
