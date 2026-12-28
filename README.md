@@ -60,11 +60,11 @@ flowchart TD
 
 
 
-   subgraph Ingest \["SARIF \& CI/CD Security Gate"]
+   subgraph Ingest ["SARIF & CI/CD Security Gate"]
 
-       FWANALYZER \& CWE -->|Aggregate Findings| SARIF\[SARIF 2.1.0 Aggregator]
+       FWANALYZER & CWE -->|Aggregate Findings| SARIF[SARIF 2.1.0 Aggregator]
 
-       SARIF -->|Upload Results| GITHUB\[GitHub Security Tab]
+       SARIF -->|Upload Results| GITHUB[GitHub Security Tab]
 
    end
 
