@@ -1,0 +1,29 @@
+# Firmware Images & Carved Filesystems
+*.bin
+*.pkg
+*.img
+*.squashfs
+*.jffs2
+squashfs-root/
+_*.extracted/
+/tmp/
+
+# Analysis Reports & SARIF Outputs
+results.sarif
+extraction_manifest.json
+
+# Credentials & Environment
+.env
+*.pem
+#*.key
+
+# Terraform (if local state/cache is created outside CI)
+# .terraform/
+# *.tfstate
+# *.tfstate.*
+
+# Python & Cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
