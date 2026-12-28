@@ -30,31 +30,31 @@ An automated **DevSecOps Firmware & IoT Security Pipeline**. Scans embedded bina
 
 flowchart TD
 
-   subgraph Ingestion \["Firmware Ingestion Vault"]
+   subgraph Ingestion ["Firmware Ingestion Vault"]
 
-       DEV\[Firmware Build / Release] -->|Upload Binary| S3\[(S3 Vault + Object Lock)]
+       DEV[Firmware Build / Release] -->|Upload Binary| S3[(S3 Vault + Object Lock)]
 
-       KMS\[AWS KMS Key] -.->|Server-Side Encryption| S3
-
-   end
-
-
-
-   subgraph Carving \["Filesystem Extraction"]
-
-       S3 -->|s3:ObjectCreated| FARGATE\[ECS Scanner Worker]
-
-       FARGATE -->|Binwalk Extraction| ROOTFS\[SquashFS / JFFS2 RootFS]
+       KMS[AWS KMS Key] -.->|Server-Side Encryption| S3
 
    end
 
 
 
-   subgraph Auditing \["Static Vulnerability Engine"]
+   subgraph Carving ["Filesystem Extraction"]
 
-       ROOTFS -->|Configuration Scan| FWANALYZER\[FwAnalyzer Auditor]
+       S3 -->|s3:ObjectCreated| FARGATE[ECS Scanner Worker]
 
-       ROOTFS -->|ELF Memory Scan| CWE\[cwe\_checker Engine]
+       FARGATE -->|Binwalk Extraction| ROOTFS[SquashFS / JFFS2 RootFS]
+
+   end
+
+
+
+   subgraph Auditing ["Static Vulnerability Engine"]
+
+       ROOTFS -->|Configuration Scan| FWANALYZER[FwAnalyzer Auditor]
+
+       ROOTFS -->|ELF Memory Scan| CWE[cwe_checker Engine]
 
    end
 
