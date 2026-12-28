@@ -1,0 +1,50 @@
+name: DevSecOps CI/CD Pipeline - Firmware Scanner
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  terraform-security-check:
+    name: Terraform Security & Format Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.5.7"
+
+      - run: terraform fmt -check -recursive terraform/
+      - run: terraform init -backend=false terraform/
+      - run: terraform validate terraform/
+
+      - uses: aquasecurity/tfsec-action@v1.0.3
+        with:
+          working_directory: terraform
+
+  python-scan-and-test:
+    name: Firmware Analysis & SARIF Generation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: |
+          pip install flake8 black pytest moto boto3
+          black --check scanner/
+          pytest tests/ -v
+
+      - name: Generate Dummy SARIF for Pipeline Verification
+        run: python scanner/sarif_aggregator.py > results.sarif
+
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
+        continue-on-error: true
